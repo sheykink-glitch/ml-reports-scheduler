@@ -3,6 +3,8 @@
 GitHub Free often does **not** fire `on.schedule` inside **private** repositories.
 This **public** repo runs the cron and calls `workflow_dispatch` on `sheykink-glitch/ml-reports`.
 
+Daily ML link monitor: **13:00 Europe/Moscow** (`0 10 * * *` UTC). Column A in the sheet is conversion date (send day minus 1).
+
 ## Secret
 
 Set Actions secret `DISPATCH_TOKEN` to a classic PAT / fine-grained token with access to private repo `ml-reports` (`actions: write` / `workflow`).
