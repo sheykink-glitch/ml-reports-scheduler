@@ -3,7 +3,7 @@
 GitHub Free often does **not** fire `on.schedule` inside **private** repositories.
 This **public** repo runs the cron and calls `workflow_dispatch` on `sheykink-glitch/ml-reports`.
 
-Daily ML link monitor: **13:00 Europe/Moscow** (`0 10 * * *` UTC). Column A in the sheet is conversion date (send day minus 1).
+Daily ML link monitor: **13:00 Europe/Moscow** (`0 10 * * *` UTC) on the send day (day after conversion). If GitHub starts the job before 13:00 MSK (delayed cron past midnight), the dispatcher passes **yesterday** as the send day so the sheet is not filled with zeros. Column A in the sheet is conversion date (send day minus 1).
 
 ## Secret
 

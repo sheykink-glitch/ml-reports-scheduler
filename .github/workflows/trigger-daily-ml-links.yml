@@ -21,8 +21,17 @@ jobs:
             echo "Secret DISPATCH_TOKEN is empty" >&2
             exit 1
           fi
-          DAY=$(TZ=Europe/Moscow date +%Y-%m-%d)
-          echo "День отправки: ${DAY}"
+          # Сбор в 13:00 МСК дня отправки (день после даты конверсии).
+          # GitHub часто задерживает cron на много часов: если старт до 13:00 МСК,
+          # это вчерашний прогон — берём вчерашний день отправки, иначе нули.
+          HOUR=$(TZ=Europe/Moscow date +%H)
+          if [ "$HOUR" -lt 13 ]; then
+            DAY=$(TZ=Europe/Moscow date -d 'yesterday' +%Y-%m-%d)
+            echo "Старт до 13:00 МСК (час ${HOUR}) — день отправки вчера: ${DAY}"
+          else
+            DAY=$(TZ=Europe/Moscow date +%Y-%m-%d)
+            echo "День отправки: ${DAY}"
+          fi
           gh workflow run daily-ml-links.yml \
             --repo sheykink-glitch/ml-reports \
             -f "day=${DAY}"
